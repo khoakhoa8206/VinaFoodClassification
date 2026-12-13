@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vinafood"
+version = "1.0.0"
+description = "Vietnamese dish recognition (103 classes) with fused vision-language and handcrafted features"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+    "huggingface-hub>=0.26",
+    "matplotlib>=3.8",
+    "numpy>=1.26",
+    "open-clip-torch>=2.31",  # first release with SigLIP2
+    "pandas>=2.0",
+    "pillow>=10.0",
+    "scikit-image>=0.22",
+    "scikit-learn>=1.4,<1.14",
+    "scipy>=1.11",
+    "torch>=2.3",
+    "torchvision>=0.18",
+    "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+demo = ["gradio>=6.0"]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[project.scripts]
+vinafood = "vinafood.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 120
+extend-exclude = ["preprocessing", "notebooks"]  # kept as delivered by their authors
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

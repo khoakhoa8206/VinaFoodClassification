@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.egg-info/
+.venv/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# Data and run outputs
+/data/
+/outputs/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
