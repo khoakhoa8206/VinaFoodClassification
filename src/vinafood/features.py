@@ -35,8 +35,8 @@ def resize_crop(img: Image.Image, size: int) -> Image.Image:
 def handcrafted_features(img: Image.Image) -> dict[str, np.ndarray]:
     """Return the 256-d HSV histogram and the 1764-d HOG descriptor of an RGB image.
 
-    Must stay identical to ``pipeline/features.py`` of VimHater/VNDishClassification (MIT),
-    which produced the features the classifier was trained on.
+    Must stay identical to ``pipeline/features.py`` of VimHater/VNDishClassification
+    (MIT, see preprocessing/LICENSE), which produced the features the classifier was trained on.
     """
     thumb = resize_crop(img, 224)
     hsv = np.asarray(thumb.convert("HSV")).reshape(-1, 3)

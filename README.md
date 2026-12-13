@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/khoakhoa8206/VinaFoodClassification/actions/workflows/ci.yml/badge.svg)](https://github.com/khoakhoa8206/VinaFoodClassification/actions/workflows/ci.yml)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![License: GPL v2](https://img.shields.io/badge/license-GPL--2.0-blue)](LICENSE)
 
 Recognizes 103 Vietnamese dishes from a photo with **94.9% top-1 accuracy**, and answers "not sure" when its confidence is low. The classifier fuses CLIP and SigLIP2 embeddings with HOG and color features, and the project tests statistically whether each of them helps.
 
@@ -128,4 +128,8 @@ Course project for CS231 (Introduction to Computer Vision), University of Inform
 
 ## License and data
 
-Code is released under the [MIT License](LICENSE). The dataset is [`meowluvmatcha/vnfood-30-100`](https://www.kaggle.com/datasets/meowluvmatcha/vnfood-30-100), which merges 30VNFoods, 100VNFoods and VinaFood21 and is shared under CC BY-NC-SA 4.0. The photos in this README and the trained model derive from it, so they are for non-commercial use.
+Copyright (c) 2026 Nguyễn Đăng Khoa and contributors.
+
+The code is free software under the [GNU General Public License](LICENSE), version 2 or any later version. You may use, modify and share it. If you distribute a modified version, you must release its source code under the same license and state your changes. The scripts in `preprocessing/`, and the feature extraction code derived from them, come from [VNDishClassification](https://github.com/VimHater/VNDishClassification) under the [MIT License](preprocessing/LICENSE).
+
+The dataset is [`meowluvmatcha/vnfood-30-100`](https://www.kaggle.com/datasets/meowluvmatcha/vnfood-30-100), which merges 30VNFoods, 100VNFoods and VinaFood21 and is shared under CC BY-NC-SA 4.0. The photos in this README and the trained model derive from it, so they are for non-commercial use.

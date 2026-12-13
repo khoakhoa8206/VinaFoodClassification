@@ -8,8 +8,8 @@ version = "1.0.0"
 description = "Vietnamese dish recognition (103 classes) with fused vision-language and handcrafted features"
 readme = "README.md"
 requires-python = ">=3.10"
-license = "MIT"
-license-files = ["LICENSE"]
+license = "GPL-2.0-or-later"
+license-files = ["LICENSE", "preprocessing/LICENSE"]
 dependencies = [
     "huggingface-hub>=0.26",
     "matplotlib>=3.8",
