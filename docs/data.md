@@ -11,6 +11,8 @@ The raw dataset is VNFood103, published on Kaggle as [`meowluvmatcha/vnfood-30-1
 
 ## Steps
 
+The scripts need `pip install -e ".[preprocessing]"`.
+
 1. **Clean** (`preprocessing/prep.py`). Read files by content, apply EXIF rotation, convert to RGB, drop grayscale photos, shrink the short side to at most 512 px and save as JPEG without metadata.
 2. **Deduplicate.** Compute a 64-bit perceptual hash per photo and link photos with a Hamming distance of 4 or less, transitively. Drop every group that contains more than one label. In the other groups, keep the photo with the highest original resolution.
 3. **Split.** Assign groups to train / val / test (70 / 15 / 15) per dish with seed 42, so no duplicate group crosses a split.
@@ -36,7 +38,7 @@ Every `.npy` file has 48,655 rows in the order of `splits.csv`, including remove
 | `splits.csv` | 48,655 rows | split, label, removal reason, hash group, source |
 | `classes.json` | 103 entries | Vietnamese and English names, visual descriptions |
 | `images.npy` | 48,655 × 224 × 224 × 3 | center-cropped thumbnails |
-| `feat_color.npy` | 48,655 × 256 | HSV histogram, 16 × 4 × 4 bins |
-| `feat_hog.npy` | 48,655 × 1,764 | HOG on 128 px grayscale, 16 px cells, 2 × 2 blocks, 9 orientations |
 | `feat_clip.npy` | 48,655 × 768 | CLIP ViT-L/14 |
 | `feat_siglip.npy` | 48,655 × 1,152 | SigLIP2 ViT-SO400M/14 |
+| `feat_color.npy` | 48,655 × 256 | HSV histogram, 16 × 4 × 4 bins (additional experiments only) |
+| `feat_hog.npy` | 48,655 × 1,764 | HOG on 128 px grayscale, 16 px cells, 2 × 2 blocks, 9 orientations (additional experiments only) |
