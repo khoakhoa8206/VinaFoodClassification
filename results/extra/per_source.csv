@@ -1,0 +1,7 @@
+source,split,features,n_classes,n_train,n_test,C,top1,f1
+100vnfoods,deduplicated,clip+siglip+hog+color,100,11220,2417,10,0.9611088125775755,0.9550027094723557
+100vnfoods,original,clip+siglip+hog+color,100,14522,3105,10,0.9655394524959743,0.9646026243031202
+30vnfoods,deduplicated,clip+siglip+hog+color,30,15267,3264,10,0.9473039215686274,0.9472182394827909
+30vnfoods,original,clip+siglip+hog+color,30,17560,3770,1,0.9488063660477454,0.9492101137146327
+vinafood21,deduplicated,clip+siglip+hog+color,3,1913,411,10,0.975669099756691,0.9789816924648385
+vinafood21,original,clip+siglip+hog+color,3,1967,423,1,0.9739952718676123,0.9776555737539917
