@@ -24,7 +24,7 @@ The largest dish (bún bò Huế, 1,507 photos) has 18.6 times as many photos as
 
 ## 4. Handcrafted features rarely fix CLIP errors
 
-HOG is right on 44 of the 6,081 validation photos where CLIP is wrong (0.7%), and color on 64 (1.1%). A perfect selector between CLIP and HOG would gain about one point. This predicts the small effect of fusion seen later on the test set.
+HOG is right on 44 of the 6,081 validation photos where CLIP is wrong (0.7%), and color on 64 (1.1%). A perfect selector between CLIP and HOG would gain about one point. This predicts the small effect of fusion seen in the [additional experiments](additional-experiments.md).
 
 ## 5. Some confusions come from the labels
 
