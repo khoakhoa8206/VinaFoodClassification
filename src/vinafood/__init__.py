@@ -1,3 +1,3 @@
-"""Vietnamese dish recognition with fused vision-language and handcrafted features."""
+"""Vietnamese dish recognition: a CNN from scratch, CLIP and SigLIP2 compared on VNFood103."""
 
-__version__ = "1.0.0"
+__version__ = "2.0.0"

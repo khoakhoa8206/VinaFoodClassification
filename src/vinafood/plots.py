@@ -14,24 +14,32 @@ from .data import FoodData
 INK, MUTED, GRID = "#1f2933", "#66717d", "#e4e7eb"
 HIGHLIGHT, NEUTRAL = "#2a78d6", "#b8c0c9"
 FEATURE_NAMES = {
-    "color": "HSV", "hog": "HOG", "clip": "CLIP", "siglip": "SigLIP2", "pixels": "4-block CNN",
-    "resnet50": "ResNet-50", "efficientnet_b0": "EfficientNet-B0", "vit_b_16": "ViT-B/16",
+    "color": "HSV", "hog": "HOG", "clip": "CLIP", "siglip": "SigLIP2", "pixels": "CNN from scratch",
+    "resnet50": "ResNet-50 (fine-tuned)", "efficientnet_b0": "EfficientNet-B0 (fine-tuned)",
+    "vit_b_16": "ViT-B/16 (fine-tuned)",
+}  # fmt: skip
+CLASSIFIER_NAMES = {
+    "knn": ", KNN", "logreg": ", LogReg", "mlp": ", MLP", "late_logreg": ", late fusion",
+    "mlp_tuned": ", tuned MLP", "mlp_ensemble": ", MLP ensemble",
 }  # fmt: skip
 
 
-def plot_summary(best: pd.DataFrame, path: Path) -> None:
-    """Top-1 accuracy per feature set, one bar each, ours highlighted."""
-    best = best.sort_values("top1")
-    labels = [" + ".join(FEATURE_NAMES.get(f, f) for f in key.split("+")) for key in best.features]
-    fig, ax = plt.subplots(figsize=(9, 0.42 * len(best) + 1))
-    colors = [HIGHLIGHT if group == "Fusion" else NEUTRAL for group in best.group]
-    ax.barh(range(len(best)), best.top1 * 100, color=colors, height=0.62)
-    ax.set_yticks(range(len(best)), [f"{n}  ({g})" for n, g in zip(labels, best.group, strict=True)], color=INK)
-    for i, top1 in enumerate(best.top1):
-        ax.text(top1 * 100 + 0.8, i, f"{top1:.1%}", va="center", color=INK, fontsize=9)
+def plot_summary(runs: pd.DataFrame, final: tuple[str, str], path: Path) -> None:
+    """Top-1 accuracy of every run, one bar each, with the final model highlighted."""
+    runs = runs.sort_values("top1", kind="stable")
+    labels = [
+        " + ".join(FEATURE_NAMES.get(f, f) for f in features.split("+")) + CLASSIFIER_NAMES.get(classifier, "")
+        for features, classifier in zip(runs.features, runs.classifier, strict=True)
+    ]
+    is_final = (runs.features == final[0]) & (runs.classifier == final[1])
+    fig, ax = plt.subplots(figsize=(8, 0.36 * len(runs) + 0.8))
+    ax.barh(range(len(runs)), runs.top1 * 100, color=np.where(is_final, HIGHLIGHT, NEUTRAL), height=0.66)
+    ax.set_yticks(range(len(runs)), labels, color=INK)
+    for i, (top1, bold) in enumerate(zip(runs.top1, is_final, strict=True)):
+        ax.text(top1 * 100 + 0.8, i, f"{top1:.1%}", va="center", color=INK, weight="bold" if bold else "normal")
     ax.set_xlim(0, 108)
     ax.set_xlabel("Top-1 accuracy on the test set (%)", color=MUTED)
-    ax.tick_params(length=0, labelsize=9)
+    ax.tick_params(length=0)
     ax.grid(axis="x", color=GRID)
     ax.set_axisbelow(True)
     ax.spines[:].set_visible(False)

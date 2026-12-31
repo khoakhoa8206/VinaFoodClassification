@@ -1,4 +1,4 @@
-"""KNN, logistic regression and MLP heads. Hyperparameters are always selected on validation."""
+"""KNN, logistic regression, MLP and the "not sure" threshold. Everything is selected on validation."""
 
 import copy
 import random
@@ -16,6 +16,7 @@ from .metrics import macro_f1
 SEEDS = (42, 43, 44)
 KNN_K = (1, 3, 5, 10, 20)
 LOGREG_C = (0.1, 1, 10, 100)  # inputs are L2-normalized, so weak regularization works best
+COVERAGE = 0.9  # share of validation photos that get an answer instead of "not sure"
 
 
 def seed_everything(seed: int) -> None:
@@ -32,16 +33,14 @@ def fit_best(candidates: dict, x: np.ndarray, y: np.ndarray, train: np.ndarray, 
     return best, candidates[best]
 
 
-def fit_knn(x: np.ndarray, data: FoodData) -> tuple[np.ndarray, str]:
+def fit_knn(x: np.ndarray, data: FoodData) -> tuple[str, KNeighborsClassifier]:
     models = {f"k={k}": KNeighborsClassifier(k, metric="cosine", weights="distance", n_jobs=-1) for k in KNN_K}
-    name, model = fit_best(models, x, data.y, data.train, data.val)
-    return model.predict_proba(x), name
+    return fit_best(models, x, data.y, data.train, data.val)
 
 
-def fit_logreg(x: np.ndarray, data: FoodData) -> tuple[np.ndarray, str]:
+def fit_logreg(x: np.ndarray, data: FoodData) -> tuple[str, LogisticRegression]:
     models = {f"C={c}": LogisticRegression(C=c, max_iter=2000) for c in LOGREG_C}
-    name, model = fit_best(models, x, data.y, data.train, data.val)
-    return model.predict_proba(x), name
+    return fit_best(models, x, data.y, data.train, data.val)
 
 
 def fit_mlp(
@@ -93,3 +92,19 @@ def fit_mlp(
     with torch.inference_mode():
         probs = F.softmax(model(inputs), dim=-1).cpu().numpy()
     return model, probs
+
+
+def rejection_threshold(probs_val: np.ndarray) -> float:
+    """Confidence that lets the model answer a ``COVERAGE`` share of the validation photos."""
+    return float(np.quantile(probs_val.max(1), 1 - COVERAGE))
+
+
+def selective_scores(probs: np.ndarray, y: np.ndarray, threshold: float) -> dict[str, float]:
+    """Share of photos that get an answer, and accuracy on the answered and on the rejected ones."""
+    hit, answered = probs.argmax(1) == y, probs.max(1) >= threshold
+    return {
+        "threshold": threshold,
+        "coverage": float(answered.mean()),
+        "accuracy_answered": float(hit[answered].mean()) if answered.any() else float("nan"),
+        "accuracy_not_sure": float(hit[~answered].mean()) if (~answered).any() else float("nan"),
+    }

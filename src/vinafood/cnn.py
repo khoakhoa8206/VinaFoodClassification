@@ -40,6 +40,7 @@ def make_transforms(size: int, stats):
 
 
 def scratch_cnn(n_classes: int) -> nn.Module:
+    """Four Conv-BatchNorm-ReLU-MaxPool blocks, average pooling, dropout and one linear layer."""
     layers, channels = [], 3
     for width in (32, 64, 128, 256):
         layers += [
@@ -68,7 +69,10 @@ def imagenet_net(name: str, n_classes: int) -> nn.Module:
 def train_network(
     build, data: FoodData, seed: int, transforms, epochs: int, lr: float, weight_decay: float = 0.0
 ) -> np.ndarray:
-    """Train with AdamW, keep the epoch with the lowest val loss, return probabilities for every split."""
+    """Train with AdamW (plain Adam when ``weight_decay`` is 0) and keep the epoch with the lowest val loss.
+
+    Returns the probabilities of every image in a split.
+    """
     seed_everything(seed)
     device = "cuda" if torch.cuda.is_available() else "cpu"
     amp = device == "cuda"
